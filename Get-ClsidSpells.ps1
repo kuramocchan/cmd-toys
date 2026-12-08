@@ -1,0 +1,1 @@
+reg query "HKCR\CLSID" /s /f "ShellFolder" /k | Where-Object { $_ -match "\\CLSID\\(\{[^}]+\})\\ShellFolder$" } | ForEach-Object { $id = $matches[1]; $name = (Get-ItemProperty "Registry::HKEY_CLASSES_ROOT\CLSID\$id" -ErrorAction SilentlyContinue)."(default)"; [PSCustomObject]@{ Name = if($name){$name}else{"(無銘の呪文)"}; Command = "explorer shell:::$id" } } | Format-Table -AutoSize
